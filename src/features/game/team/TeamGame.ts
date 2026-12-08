@@ -156,6 +156,10 @@ export default defineGame({
         fx.burst(card.box.x + card.w / 2, card.box.y + card.h / 2, GREEN);
         fx.popup(card.box.x + card.w / 2, card.box.y, `+${earned(r)} ⭐`, GOLD);
         scene.time.delayedCall(350, () => showPanel("right", q, choice, r));
+        // Move on underneath right away; the panel stays up a moment so the learner can read it.
+        scene.time.delayedCall(1200, () => {
+          if (ctx.question()?.id === q.id) ctx.next();
+        });
       } else {
         drawCard(card, "wrong");
         fx.shake();
@@ -189,11 +193,21 @@ export default defineGame({
     let panel: Phaser.GameObjects.Container | null = null;
     let panelKind: "right" | "wrong" | null = null;
     let aim = -1;
+    let lingering = false;
+    let lingerTimer: Phaser.Time.TimerEvent | null = null;
 
     const closePanel = () => {
+      lingerTimer?.remove();
+      lingerTimer = null;
+      lingering = false;
       panel?.destroy();
       panel = null;
       panelKind = null;
+    };
+
+    const reveal = () => {
+      closePanel();
+      playClip();
     };
 
     const button = (y: number, label: string, k: number, filled: boolean, onTap: () => void) => {
@@ -310,7 +324,7 @@ export default defineGame({
         const note = text(pad, y, "Complete 5 questions to earn your Boricua Greeter badge!", 3 * k, "#A0A0A0");
         c.add(note);
         y += note.height + 3 * k;
-        const b = button(y, ctx.questions.length === q.number ? "See my results →" : "Next Question →", k, true, () => ctx.next());
+        const b = button(y, ctx.questions.length === q.number ? "See my results →" : "Next Question →", k, true, () => (lingering ? reveal() : ctx.next()));
         c.add(b.c);
         y += b.h;
       } else {
@@ -364,14 +378,20 @@ export default defineGame({
 
     return {
       showQuestion(q) {
-        closePanel();
         busy = false;
         aim = -1;
         caption.setText(q.prompt);
         buildCards(q);
+        if (panelKind === "right") {
+          lingering = true;
+          lingerTimer = scene.time.delayedCall(2600, reveal);
+          return;
+        }
+        closePanel();
         scene.time.delayedCall(400, playClip);
       },
       select(i) {
+        if (lingering) reveal();
         if (panelKind === "wrong") {
           closePanel();
           cards.forEach((cd) => drawCard(cd, "idle"));
@@ -381,6 +401,7 @@ export default defineGame({
         cards.forEach((c, j) => drawCard(c, i === j ? "selected" : "idle"));
       },
       act() {
+        if (lingering) return reveal();
         if (panelKind === "right") return ctx.next();
         if (panelKind === "wrong") {
           closePanel();
