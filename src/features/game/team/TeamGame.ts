@@ -194,6 +194,11 @@ export default defineGame({
     let panelKind: "right" | "wrong" | null = null;
     let aim = -1;
     let lingering = false;
+    let tapped = false;
+    const advance = () => {
+      tapped = true;
+      ctx.next();
+    };
     let lingerTimer: Phaser.Time.TimerEvent | null = null;
 
     const closePanel = () => {
@@ -324,7 +329,7 @@ export default defineGame({
         const note = text(pad, y, "Complete 5 questions to earn your Boricua Greeter badge!", 3 * k, "#A0A0A0");
         c.add(note);
         y += note.height + 3 * k;
-        const b = button(y, ctx.questions.length === q.number ? "See my results →" : "Next Question →", k, true, () => (lingering ? reveal() : ctx.next()));
+        const b = button(y, ctx.questions.length === q.number ? "See my results →" : "Next Question →", k, true, () => (lingering ? reveal() : advance()));
         c.add(b.c);
         y += b.h;
       } else {
@@ -382,7 +387,9 @@ export default defineGame({
         aim = -1;
         caption.setText(q.prompt);
         buildCards(q);
-        if (panelKind === "right") {
+        const linger = panelKind === "right" && !tapped;
+        tapped = false;
+        if (linger) {
           lingering = true;
           lingerTimer = scene.time.delayedCall(2600, reveal);
           return;
@@ -402,7 +409,7 @@ export default defineGame({
       },
       act() {
         if (lingering) return reveal();
-        if (panelKind === "right") return ctx.next();
+        if (panelKind === "right") return advance();
         if (panelKind === "wrong") {
           closePanel();
           cards.forEach((cd) => drawCard(cd, "idle"));
