@@ -24,26 +24,26 @@ export interface MissionConfig {
 }
 
 export const mission: MissionConfig = {
-  appName: "Learning Mission",
-  tagline: "Practice built around one learner, from what they're studying.",
+  appName: "BoricuaLearn",
+  tagline: "Learn to understand Puerto Rican Spanish, one song at a time.",
   learner: {
-    name: "Alex",
-    persona: "a 3rd grader who gets discouraged by long worksheets",
-    goal: "feel confident on next week's quiz",
+    name: "George",
+    persona: "an adult native English speaker whose Spanish is very 'American scholastic' and who has trouble understanding Puerto Rican dialect",
+    goal: "I want to connect with Puerto Rican culture and understand native speakers",
   },
-  topic: "place value",
-  level: "beginner",
+  topic: "Puerto Rican dialect Spanish",
+  level: "intermediate",
   material: {
     kinds: ["text", "photo", "pdf"],
-    prompt: "What is Alex studying?",
-    examples: "e.g. class notes, a textbook page, or a photo of a worksheet about place value",
+    prompt: "What are you studying?",
+    examples: "Paste the lyrics of a popular Bad Bunny song, or browse for a photo or PDF of them",
   },
   practice: {
-    questionTypes: ["multiple_choice", "fill_in", "short_answer"],
+    questionTypes: ["multiple_choice"],
     count: 5,
-    mode: "quiz", // "game" turns screen 3 into the team's game: see src/features/game/README.md
+    mode: "game", // "Match the Audio!": src/features/game/team/
   },
-  feedback: { tone: "encouraging" },
-  features: ["read-aloud"],
-  theme: { accent: "#00d8ff" },
+  feedback: { tone: "playful" },
+  features: [],
+  theme: { accent: "#00843D", headingFont: "Arial" },
 };

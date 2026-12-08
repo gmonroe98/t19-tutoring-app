@@ -33,8 +33,9 @@ async function HomeContent() {
 
   return (
     <PageShell
-      title="Your sessions"
-      intro={`Tutoring ${profile.learnerName} in ${profile.topic} · ${profile.level}`}
+      title={`¡Hola, ${profile.learnerName}!`}
+      intro={`${profile.topic} · ${profile.level}`}
+      learnerName={profile.learnerName}
       actions={
         <Link href="/onboard" className="text-sm text-ink-muted hover:text-ink">
           Change
@@ -43,14 +44,14 @@ async function HomeContent() {
     >
       <div className="grid gap-6">
         <div>
-          <ButtonLink href="/sessions/new" size="lg">
+          <ButtonLink href="/sessions/new" size="lg" className="w-full">
             Start a new session
           </ButtonLink>
         </div>
         {sessions.length === 0 ? (
           <Card>
             <p className="text-ink-muted">
-              No sessions yet. Start one by sharing what&apos;s being studied — the app builds practice from it.
+              No sessions yet. Start one with a song you&apos;re studying — the app builds practice from it.
             </p>
           </Card>
         ) : (

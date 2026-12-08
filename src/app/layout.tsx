@@ -4,7 +4,6 @@ import "./globals.css";
 import { mission } from "@mission";
 import { APP_NAME, APP_TAGLINE } from "@/theme/brand";
 import { fontVariables } from "@/theme/fonts";
-import { GalaxyBackground } from "@/components/GalaxyBackground";
 
 export const metadata: Metadata = {
   title: {
@@ -22,7 +21,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       style={{ "--mission-accent": mission.theme.accent } as CSSProperties}
     >
       <body className="min-h-full flex flex-col font-sans">
-        <GalaxyBackground />
         {children}
       </body>
     </html>
