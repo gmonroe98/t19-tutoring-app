@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ButtonLink, Card, Notice, PageShell } from "@/components/ui";
-import { getSession, pageUrl } from "@/lib/store";
+import { ButtonLink, Card, PageShell } from "@/components/ui";
+import { getProfile, getSession, pageUrl } from "@/lib/store";
 import { ReadingMaterial } from "./ReadingMaterial";
 
 export const metadata: Metadata = { title: "What I'm studying" };
@@ -13,7 +13,7 @@ export default function MaterialPage({ params }: PageProps<"/sessions/[id]/mater
   return (
     <Suspense
       fallback={
-        <PageShell title="What I'm studying">
+        <PageShell step={2} title="What are you studying?">
           <p className="text-ink-muted">Loading…</p>
         </PageShell>
       }
@@ -24,7 +24,7 @@ export default function MaterialPage({ params }: PageProps<"/sessions/[id]/mater
 }
 
 async function Material({ id }: { id: string }) {
-  const session = await getSession(id);
+  const [session, profile] = await Promise.all([getSession(id), getProfile()]);
   if (!session) notFound();
   const { material } = session;
   const ready = material.status === "ready";
@@ -32,37 +32,39 @@ async function Material({ id }: { id: string }) {
 
   return (
     <PageShell
-      title={material.title || "What I'm studying"}
-      intro="Step 2 of 4: what the app found in the material."
+      step={2}
+      back={{ href: "/sessions/new" }}
+      learnerName={profile?.learnerName}
+      title={material.title || "What are you studying?"}
+      intro="Here are the dialect phrases and slang we pulled out for you to practice"
     >
-      <div className="grid gap-6">
+      <div className="grid gap-5">
         {!ready ? (
           <ReadingMaterial sessionId={id} status={material.status} error={material.error} />
         ) : (
           <>
             {material.summary && (
-              <Notice title="In short">
-                <p>{material.summary}</p>
-              </Notice>
+              <div className="rounded-card bg-surface p-4 text-sm leading-relaxed text-ink shadow-card">
+                <span aria-hidden>💡 </span>
+                {material.summary}
+              </div>
             )}
-            <Card title={`Key ideas (${material.key_ideas.length})`} aside="Practice comes from these">
+            <Card title="Key phrases" aside={`${material.key_ideas.length} to practice`}>
               <ol className="grid gap-3">
                 {material.key_ideas.map((k, i) => (
                   <li key={k.id} className="flex gap-3">
-                    <span className="font-display font-semibold text-accent">{i + 1}.</span>
+                    <span className="grid size-6 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-accent-ink">{i + 1}</span>
                     <span>
-                      <span className="font-medium text-ink">{k.title}.</span>{" "}
+                      <span className="font-bold text-ink">{k.title}</span>{" "}
                       <span className="text-ink-muted">{k.explanation}</span>
                     </span>
                   </li>
                 ))}
               </ol>
             </Card>
-            <div>
-              <ButtonLink href={`/sessions/${id}/practice`} size="lg" data-step="start-practice">
-                Start practice
-              </ButtonLink>
-            </div>
+            <ButtonLink href={`/sessions/${id}/practice`} size="lg" data-step="start-practice" className="w-full">
+              Start Practice →
+            </ButtonLink>
           </>
         )}
 

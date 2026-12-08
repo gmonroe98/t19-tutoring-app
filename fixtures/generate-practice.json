@@ -3,47 +3,72 @@
     {
       "type": "multiple_choice",
       "key_idea_id": "k1",
-      "prompt": "In the number 472, what is the 7 worth?",
-      "choices": { "A": "7", "B": "70", "C": "700", "D": "72" },
+      "prompt": "Clip 1: Tití me preguntó",
+      "choices": {
+        "A": "Tití me prestó — My auntie lent me",
+        "B": "Tití me preguntó — My auntie asked me",
+        "C": "Tío me preguntó — My uncle asked me",
+        "D": "Tú me preguntaste — You asked me"
+      },
       "answer": "B",
-      "explanation": "The 7 is in the tens place, so it is worth 7 tens, which is 70.",
-      "hint": "Is the 7 in the ones, tens or hundreds place?"
+      "explanation": "In Puerto Rico, \"Tití\" is a loving way to say \"tía\" (auntie). \"Tití me preguntó\" means \"My auntie asked me.\"",
+      "hint": "Tití is family."
     },
     {
-      "type": "fill_in",
+      "type": "multiple_choice",
       "key_idea_id": "k2",
-      "prompt": "Write 638 in expanded form: 600 + ___ + 8",
-      "choices": null,
-      "answer": "30",
-      "explanation": "The 3 is in the tens place, so it is worth 30. 638 = 600 + 30 + 8.",
-      "hint": "What is the 3 worth in 638?"
+      "prompt": "Clip 2: ¿Qué es la que hay?",
+      "choices": {
+        "A": "¿Qué es la que hay? — What's up?",
+        "B": "¿Cómo estás? — How are you?",
+        "C": "¿Dónde estás? — Where are you?",
+        "D": "¡Wepa! — Awesome!"
+      },
+      "answer": "A",
+      "explanation": "In Puerto Rico, this is the most common greeting among friends — more natural than ¿Cómo estás?",
+      "hint": "Friends say it when they meet."
     },
     {
       "type": "multiple_choice",
       "key_idea_id": "k3",
-      "prompt": "Which number is bigger: 518 or 581?",
-      "choices": { "A": "518", "B": "581", "C": "They are the same" },
-      "answer": "B",
-      "explanation": "Both have 5 hundreds, so compare the tens: 8 tens is more than 1 ten, so 581 is bigger.",
-      "hint": "The hundreds are the same — which place do you compare next?"
+      "prompt": "Clip 3: ¡Wepa!",
+      "choices": {
+        "A": "¡Ay, bendito! — Oh, poor thing!",
+        "B": "¡Dale! — Let's go!",
+        "C": "¡Wepa! — Awesome!",
+        "D": "¡Diache! — Darn it!"
+      },
+      "answer": "C",
+      "explanation": "¡Wepa! is a Puerto Rican shout of joy — you'll hear it at parties, ball games and concerts.",
+      "hint": "It's a happy shout."
     },
     {
-      "type": "fill_in",
+      "type": "multiple_choice",
       "key_idea_id": "k4",
-      "prompt": "10 tens is the same as ___ hundred.",
-      "choices": null,
-      "answer": "1",
-      "explanation": "Ten tens regroup into one hundred, so 10 tens = 100.",
-      "hint": "10 ones makes 1 ten. What does 10 tens make?"
+      "prompt": "Clip 4: ¡Dale!",
+      "choices": {
+        "A": "¡Dale! — Let's go!",
+        "B": "¡Dame! — Give me!",
+        "C": "¡Vale! — Okay! (Spain)",
+        "D": "¡Calma! — Calm down!"
+      },
+      "answer": "A",
+      "explanation": "¡Dale! hypes someone up or agrees to a plan: \"Let's go!\" In Spain you'd hear \"¡Vale!\" for okay, but in Puerto Rico it's ¡Dale!",
+      "hint": "Bad Bunny says it to get the party going."
     },
     {
-      "type": "short_answer",
-      "key_idea_id": "k1",
-      "prompt": "A friend says the 9 in 295 is worth 900 because 9 is a big digit. Explain in your own words what it is really worth and why.",
-      "choices": null,
-      "answer": "The 9 is worth 90. It is in the tens place, so it means 9 tens, not 9 hundreds.",
-      "explanation": "The place — not the size of the digit — decides what it is worth.",
-      "hint": "Which place is the 9 sitting in?"
+      "type": "multiple_choice",
+      "key_idea_id": "k5",
+      "prompt": "Clip 5: ¡Ay, bendito!",
+      "choices": {
+        "A": "¡Ay, bendito! — Oh, poor thing!",
+        "B": "¡Bendición! — Bless me! (to an elder)",
+        "C": "¡Qué bonito! — How pretty!",
+        "D": "¡Ay, qué rico! — Oh, how tasty!"
+      },
+      "answer": "A",
+      "explanation": "¡Ay, bendito! shows sympathy when something sad or unlucky happens. \"¡Bendición!\" is how you greet an elder, asking for their blessing.",
+      "hint": "You say it when something goes wrong for someone."
     }
   ]
 }

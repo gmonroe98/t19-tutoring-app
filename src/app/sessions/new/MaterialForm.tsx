@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { Button, Notice } from "@/components/ui";
 import { mission } from "@mission";
 import { MAX_FILES, MAX_PAGES, PrepError, preparePages } from "@/lib/upload/prepare";
@@ -14,7 +14,7 @@ const ACCEPTS: Record<string, string> = {
 
 type Status = { kind: "idle" } | { kind: "working"; message: string } | { kind: "error"; message: string };
 
-export function MaterialForm({ kinds }: { kinds: string[] }) {
+export function MaterialForm({ kinds, sample }: { kinds: string[]; sample?: ReactNode }) {
   const router = useRouter();
   const [files, setFiles] = useState<File[]>([]);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
@@ -28,7 +28,7 @@ export function MaterialForm({ kinds }: { kinds: string[] }) {
     const form = new FormData(event.currentTarget);
     const text = String(form.get("text") ?? "").trim();
     if (!text && !files.length) {
-      return setStatus({ kind: "error", message: "Add some text or choose a photo or PDF first." });
+      return setStatus({ kind: "error", message: "Paste some lyrics or browse for a photo or PDF of them first." });
     }
 
     let sessionId: string | undefined;
@@ -67,66 +67,78 @@ export function MaterialForm({ kinds }: { kinds: string[] }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-5">
-      {allowText && (
-        <div className="grid gap-2">
-          <label htmlFor="text" className="text-sm font-medium text-ink">
-            {mission.material.prompt}
-          </label>
+    <div className="grid gap-4">
+      <form id="material-form" onSubmit={onSubmit} className="flex flex-col items-center gap-3 rounded-card border-2 border-dashed border-ink-muted/40 bg-surface px-4 py-6">
+        <MicIcon />
+        <label htmlFor="text" className="text-center text-sm text-ink-muted">
+          Drop an audio clip or paste lyrics here
+        </label>
+        {allowText && (
           <textarea
             id="text"
             name="text"
-            rows={7}
+            rows={4}
             disabled={working}
             placeholder={mission.material.examples}
-            className="rounded-control border border-line bg-surface px-3 py-2 text-ink placeholder:text-ink-muted focus:border-accent"
+            className="w-full rounded-control border border-line bg-surface-muted px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-accent"
           />
-          <p className="text-sm text-ink-muted">{mission.material.examples}</p>
-        </div>
+        )}
+        {fileKinds.length > 0 && (
+          <>
+            <label className="cursor-pointer rounded-lg border border-accent px-4 py-2 text-xs font-bold text-accent has-focus-visible:outline-2 has-focus-visible:outline-focus">
+              Browse files
+              <input
+                id="files"
+                type="file"
+                multiple
+                accept={accept}
+                disabled={working}
+                onChange={(e) => {
+                  setFiles(Array.from(e.target.files ?? []).slice(0, MAX_FILES));
+                  setStatus({ kind: "idle" });
+                }}
+                className="sr-only"
+              />
+            </label>
+            <p className="text-center text-xs text-ink-muted">
+              Lyrics as {[fileKinds.includes("photo") ? "a photo or screenshot" : "", fileKinds.includes("pdf") ? "a PDF" : ""].filter(Boolean).join(" or ")}; up to {MAX_FILES} files, {MAX_PAGES} pages.
+            </p>
+            {files.length > 0 && (
+              <ul className="text-sm text-ink-muted">
+                {files.map((f) => (
+                  <li key={f.name + f.size}>• {f.name}</li>
+                ))}
+              </ul>
+            )}
+          </>
+        )}
+        {status.kind === "error" && <Notice tone="danger" className="w-full">{status.message}</Notice>}
+        {status.kind === "working" && <Notice className="w-full">{status.message}</Notice>}
+      </form>
+
+      {sample && (
+        <>
+          <div className="flex items-center gap-3">
+            <span className="flex-1 border-b border-line" />
+            <span className="text-xs font-bold text-ink-muted">OR</span>
+            <span className="flex-1 border-b border-line" />
+          </div>
+          {sample}
+        </>
       )}
 
-      {fileKinds.length > 0 && (
-        <div className="grid gap-2">
-          <label htmlFor="files" className="text-sm font-medium text-ink">
-            {allowText ? "…or upload" : mission.material.prompt}
-          </label>
-          <input
-            id="files"
-            type="file"
-            multiple
-            accept={accept}
-            disabled={working}
-            onChange={(e) => {
-              setFiles(Array.from(e.target.files ?? []).slice(0, MAX_FILES));
-              setStatus({ kind: "idle" });
-            }}
-            className="rounded-control border border-dashed border-line bg-surface-muted p-4 text-sm text-ink file:mr-3 file:rounded-control file:border-0 file:bg-accent file:px-3 file:py-2 file:text-accent-ink"
-          />
-          <p className="text-sm text-ink-muted">
-            {[
-              fileKinds.includes("photo") ? "photos or screenshots" : "",
-              fileKinds.includes("pdf") ? "a PDF" : "",
-            ]
-              .filter(Boolean)
-              .join(" or ")}
-            ; up to {MAX_FILES} files, {MAX_PAGES} pages total.
-          </p>
-          {files.length > 0 && (
-            <ul className="text-sm text-ink-muted">
-              {files.map((f) => (
-                <li key={f.name + f.size}>• {f.name}</li>
-              ))}
-            </ul>
-          )}
-        </div>
-      )}
-
-      {status.kind === "error" && <Notice tone="danger">{status.message}</Notice>}
-      {status.kind === "working" && <Notice>{status.message}</Notice>}
-
-      <Button type="submit" size="lg" disabled={working}>
-        {working ? "Working…" : "Continue"}
+      <p className="px-2 text-center text-xs text-ink-muted">We&apos;ll pull out key dialect phrases and slang for you to practice</p>
+      <Button type="submit" form="material-form" size="lg" disabled={working} className="w-full">
+        {working ? "Working…" : "Start Practice →"}
       </Button>
-    </form>
+    </div>
+  );
+}
+
+function MicIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className="size-7 text-accent" fill="currentColor">
+      <path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.9V21h2v-3.1A7 7 0 0019 11z" />
+    </svg>
   );
 }

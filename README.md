@@ -1,11 +1,17 @@
-# starter — "Learning Mission"
+# BoricuaLearn — T19's tutoring app
 
-A small tutoring app that becomes yours. It has four screens:
+Practice built for George, an adult learning Spanish who wants to understand
+Puerto Rican Spanish the way native speakers really talk. Every round is built
+from a popular Bad Bunny song. It has four screens:
 
-1. **Get to know me** — who the learner is and why they're learning.
-2. **What I'm studying** — paste notes or upload photos/a PDF, and the app picks out the key ideas.
-3. **Practice** — questions written from those ideas, answered right in the app.
-4. **How did I do** — each answer marked, with kind feedback and what to try next.
+1. **Get to know me** — George's name, what he's learning, why, and his level.
+2. **What I'm studying** — paste song lyrics (or a photo/PDF of them), or use the
+   "Tití Me Preguntó" sample; the app pulls out the Puerto Rican phrases and slang.
+3. **Practice — "Match the Audio!"** — a clip plays in a Spanish voice; tap the
+   matching Spanish + English pair. Stars for a right match, a heart lost for a
+   wrong one, and a Puerto Rican tip either way.
+4. **How did I do** — score, points, the Boricua badge earned, each answer,
+   a focus area and the next lesson.
 
 ## Run it
 
@@ -17,7 +23,7 @@ npm run dev
 Open http://localhost:3000. No accounts, no keys — the built-in mock AI
 (`AI_PROVIDER=mock`, the default) answers from the files in `fixtures/`, so
 everything works offline. On the "What I'm studying" screen, click
-**"Use the sample material"** to try it with nothing to upload.
+**"Use this sample ✓"** to try it with nothing to upload.
 
 ## Make it yours
 

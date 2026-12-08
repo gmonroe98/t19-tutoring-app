@@ -4,53 +4,45 @@
  * only use these names (bg-surface, text-ink, shadow-card, ...) and the class
  * hooks at the bottom (.btn, .field-label, .card, .app-bar).
  *
- * Look: "HUD style", chosen by the tutor on 2026-10-20 (decision 011,
- * Amendment 1): the April Hologram HUD prototype's deep-space background,
- * glowing cyan edges and uppercase cyan headings. Always dark. Wording stays
- * plain and adult (decision 011); printed pages stay black on white
- * (web/src/app/sessions/[id]/print/print.css).
+ * Look: T19's BoricuaLearn prototype — off-white paper, white cards with a
+ * soft shadow, Puerto Rican flag green as the accent and a red star, bold
+ * Arial, pill-shaped buttons. Mobile first.
  * Fonts are chosen in fonts.ts; the app name is in brand.ts.
  */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Page and surfaces: deep space and see-through glass panels */
-  --page: #04040e;
-  --surface: rgba(8, 22, 44, 0.72);
-  --surface-muted: rgba(14, 34, 62, 0.8);
-  --line: rgba(34, 211, 238, 0.42);
+  /* Page and surfaces */
+  --page: #f5f5f0;
+  --surface: #ffffff;
+  --surface-muted: #fafaf8;
+  --line: #e8e8e8;
 
   /* Text */
-  --ink: #e8faff;
-  --ink-muted: #8ec5d6;
+  --ink: #1a1a1a;
+  --ink-muted: #666666;
 
-  /* Brand: the app bar, and cyan as the accent */
-  --brand: rgba(4, 10, 24, 0.85);
-  --brand-ink: #67e8f9; /* cyan: headings, labels, app name */
-  --accent: var(--mission-accent, #22d3ee); /* set from mission.config.ts on <html> */
-  --accent-ink: #e8faff; /* text on accent buttons */
-  --accent-soft: rgba(34, 211, 238, 0.1);
-  --glow: rgba(34, 211, 238, 0.5);
+  /* Brand: the white app bar with the green name and red star */
+  --brand: #ffffff;
+  --brand-ink: #00843d;
+  --star: #ce1126;
+  --gold: #daa520;
+  --accent: var(--mission-accent, #00843d); /* set from mission.config.ts on <html> */
+  --accent-ink: #ffffff;
+  --accent-soft: #e8f5ec;
+  --glow: rgba(0, 132, 61, 0.3);
 
   /* Meaning (also used for grading results, decision 003) */
-  --success: #4ade80;
-  --success-soft: rgba(74, 222, 128, 0.12);
-  --warning: #fbbf24;
-  --warning-soft: rgba(251, 191, 36, 0.12);
-  --danger: #f87171;
-  --danger-soft: rgba(248, 113, 113, 0.12);
+  --success: #00843d;
+  --success-soft: #e8f5e9;
+  --warning: #b8860b;
+  --warning-soft: #fff9e6;
+  --danger: #ce1126;
+  --danger-soft: #fdecee;
 
   /* Keyboard focus ring */
-  --focus: #67e8f9;
-
-  /* The animated galaxy behind every page (components/GalaxyBackground.tsx) */
-  --galaxy-star: #ffffff;
-  --galaxy-star-tint: #7df9ff;
-  --galaxy-nebula-1: rgba(88, 28, 135, 0.38); /* purple, lower left */
-  --galaxy-nebula-2: rgba(14, 116, 144, 0.3); /* teal, upper right */
-  --galaxy-nebula-3: rgba(37, 99, 235, 0.14); /* blue, middle */
-  --galaxy-glow: rgba(34, 211, 238, 0.1); /* follows the cursor */
+  --focus: #00843d;
 }
 
 /*
@@ -61,6 +53,7 @@
   --color-*: initial;
   --color-transparent: transparent;
   --color-current: currentColor;
+  --color-white: #ffffff;
 
   --color-page: var(--page);
   --color-surface: var(--surface);
@@ -70,6 +63,8 @@
   --color-ink-muted: var(--ink-muted);
   --color-brand: var(--brand);
   --color-brand-ink: var(--brand-ink);
+  --color-star: var(--star);
+  --color-gold: var(--gold);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
@@ -81,69 +76,51 @@
   --color-danger-soft: var(--danger-soft);
   --color-focus: var(--focus);
 
-  /* Fonts (loaded in fonts.ts) */
-  --font-sans: var(--font-body);
-  --font-display: var(--font-heading);
+  /* Fonts (loaded in fonts.ts): Arial first, as in the prototype */
+  --font-sans: Arial, var(--font-body), sans-serif;
+  --font-display: Arial, var(--font-heading), sans-serif;
   --font-mono: var(--font-code);
 
   /* Corners */
-  --radius-control: 0.5rem;
-  --radius-card: 0.875rem;
+  --radius-control: 0.625rem;
+  --radius-card: 1rem;
 
-  /* Effects: glass panels with a cyan edge, and the HUD glow */
-  --shadow-card: inset 0 0 0 1px rgba(34, 211, 238, 0.2), 0 0 22px rgba(34, 211, 238, 0.12);
-  --shadow-glow: 0 0 0 1px var(--glow), 0 0 18px var(--glow);
+  /* Effects: soft paper shadow */
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --shadow-glow: 0 4px 14px var(--glow);
 }
 
-/* ---- HUD effects ---- */
-
-/* Deep space. The stars, nebulae and cursor glow are drawn by
-   components/GalaxyBackground.tsx (colors above); never printed. */
 body {
   background-color: var(--page);
 }
-@media print {
-  .galaxy { display: none; }
-}
 
-/* Page and panel headings: uppercase cyan with a glow */
 h1,
 h2 {
-  color: var(--brand-ink);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  text-shadow: 0 0 14px var(--glow);
+  font-weight: 700;
 }
 
-/* ---- Hooks used by the building blocks (web/src/components/ui) ---- */
+/* ---- Hooks used by the building blocks (src/components/ui) ---- */
 
 .app-bar {
   border-bottom: 1px solid var(--line);
-  box-shadow: 0 0 18px rgba(34, 211, 238, 0.15);
 }
 .app-bar .app-name {
   color: var(--brand-ink);
-  text-shadow: 0 0 12px var(--glow);
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .card {
-  backdrop-filter: blur(4px);
+  border-color: transparent;
 }
 
 .btn {
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-.btn-primary {
-  background: rgba(34, 211, 238, 0.16);
-  border: 1px solid rgba(34, 211, 238, 0.7);
-  box-shadow: 0 0 16px rgba(34, 211, 238, 0.35);
+  border-radius: 9999px;
+  font-weight: 700;
 }
 
-/* Short field labels only (checkbox sentences stay in normal case) */
 .field-label {
-  color: var(--brand-ink);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-size: 0.75rem;
+  color: #555555;
+  font-size: 0.8125rem;
+  font-weight: 700;
 }

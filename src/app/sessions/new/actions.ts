@@ -49,6 +49,6 @@ export async function saveMaterial(input: {
 /** Demo path: builds a session from the bundled sample material. */
 export async function useSample(): Promise<never> {
   const text = await readFile(path.join(process.cwd(), "fixtures", "sample-material.md"), "utf8");
-  const session = await createSession({ kind: "text", title: "Sample material", text });
+  const session = await createSession({ kind: "text", title: "Bad Bunny – 'Tití Me Preguntó'", text });
   redirect(`/sessions/${session.id}/material`);
 }

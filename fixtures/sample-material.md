@@ -1,14 +1,21 @@
-Place value — class notes
+Bad Bunny – "Tití Me Preguntó" — study notes on Puerto Rican dialect
 
-Every digit in a number has a place, and the place tells you what the digit
-is worth. In 345, the 3 is in the hundreds place, so it means 300. The 4 is
-in the tens place, so it means 40. The 5 is in the ones place, so it means 5.
+Bad Bunny sings in everyday Puerto Rican Spanish, the way friends talk in San
+Juan, not the Spanish of a school textbook. These notes pull out the phrases
+you'll hear in the song and around it.
 
-A number like 345 is really 300 + 40 + 5. That is called expanded form.
+- "Tití" is how many Puerto Ricans say "tía" — your auntie. "Tití me preguntó"
+  means "My auntie asked me."
+- "¿Qué es la que hay?" is the most common greeting among friends in Puerto
+  Rico: "What's up?" It's more natural than the textbook "¿Cómo estás?".
+  You'll also hear the short "¿Qué hay?".
+- "¡Wepa!" is a shout of joy: "Awesome!" or "Woo-hoo!" — at a party, a ball
+  game, or when something goes right.
+- "¡Dale!" means "Let's go!" or "Go for it!" — it hypes someone up or agrees
+  to a plan.
+- "¡Ay, bendito!" means "Oh, poor thing!" — sympathy when something sad or
+  unlucky happens.
 
-When you compare two numbers, start at the biggest place. 462 is bigger than
-449 because 6 tens is more than 4 tens — it doesn't matter that 9 is bigger
-than 2 in the ones place.
-
-You can also regroup: 10 ones makes 1 ten, and 10 tens makes 1 hundred. So
-14 tens is the same as 1 hundred and 4 tens, or 140.
+Dialect tip: in Puerto Rico the "r" at the end of a syllable often sounds like
+an "l" ("puelta" for "puerta"), and a final "s" is often dropped or softened
+("ehtá" for "está"). Listening for these sounds helps you understand songs.

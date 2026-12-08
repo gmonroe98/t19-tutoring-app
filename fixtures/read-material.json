@@ -1,22 +1,26 @@
 {
-  "title": "Place value notes",
-  "summary": "These notes explain how each digit in a number has a place that says what it is worth. They cover reading numbers like 345 as 300 + 40 + 5, comparing numbers place by place, and regrouping 10 of one place into 1 of the next.",
+  "title": "Bad Bunny – 'Tití Me Preguntó'",
+  "summary": "Everyday Puerto Rican Spanish from a popular Bad Bunny song: how friends greet each other, cheer, hype each other up and show sympathy, plus the family word \"Tití\". It also shows how Puerto Rican speech softens the \"r\" and the final \"s\".",
   "key_ideas": [
     {
-      "title": "Each digit has a place",
-      "explanation": "Where a digit sits in a number tells you what it is worth — hundreds, tens or ones."
+      "title": "Tití means auntie",
+      "explanation": "Many Puerto Ricans say \"Tití\" for \"tía\": \"Tití me preguntó\" means \"My auntie asked me.\""
     },
     {
-      "title": "Expanded form",
-      "explanation": "A number can be written as the sum of what each digit is worth, like 345 = 300 + 40 + 5."
+      "title": "¿Qué es la que hay?",
+      "explanation": "The everyday Puerto Rican greeting among friends, \"What's up?\" — more natural than the textbook \"¿Cómo estás?\"."
     },
     {
-      "title": "Comparing numbers",
-      "explanation": "To see which number is bigger, compare digits starting at the biggest place, not the ones place."
+      "title": "¡Wepa!",
+      "explanation": "A shout of joy, like \"Awesome!\" or \"Woo-hoo!\"."
     },
     {
-      "title": "Regrouping",
-      "explanation": "Ten of one place makes one of the next place up — 10 ones is 1 ten, 10 tens is 1 hundred."
+      "title": "¡Dale!",
+      "explanation": "\"Let's go!\" or \"Go for it!\" — to hype someone up or agree to a plan."
+    },
+    {
+      "title": "¡Ay, bendito!",
+      "explanation": "\"Oh, poor thing!\" — sympathy when something sad or unlucky happens."
     }
   ]
 }

@@ -7,6 +7,7 @@ import { getProfile, getSession } from "@/lib/store";
 import { GameMount } from "@/features/game/core/GameMount";
 import { gameProblem, toGameQuestions } from "@/features/game/core/questions";
 import { features } from "@/features";
+import gameConfig from "@/features/game/team/game.config";
 import { FlashcardInput } from "./FlashcardInput";
 import { StartingPractice } from "./StartingPractice";
 import { submitAnswers } from "./actions";
@@ -18,7 +19,7 @@ export default function PracticePage({ params }: PageProps<"/sessions/[id]/pract
   return (
     <Suspense
       fallback={
-        <PageShell title="Practice">
+        <PageShell step={3} title="Match the Audio!">
           <p className="text-ink-muted">Loading…</p>
         </PageShell>
       }
@@ -37,15 +38,22 @@ async function Practice({ id }: { id: string }) {
   const flagged = practice.questions.filter((q) => q.check_status === "flagged");
   const practiceFeatures = features.filter((f) => f.Practice);
   const game = mission.practice.mode === "game";
-  const learnerName = game ? ((await getProfile())?.learnerName || mission.learner.name).trim().split(/\s+/)[0] : "";
+  const profile = await getProfile();
+  const learnerName = (profile?.learnerName || mission.learner.name).trim().split(/\s+/)[0];
   const submit = (
     <Button type="submit" size="lg" data-step="submit-answers">
-      How did I do?
+      Submit answers →
     </Button>
   );
 
   return (
-    <PageShell title={session.material.title || "Practice"} intro="Step 3 of 4: answer what you can — your try is what counts.">
+    <PageShell
+      step={3}
+      back={{ href: `/sessions/${id}/material` }}
+      learnerName={learnerName}
+      title={game ? "Match the Audio!" : session.material.title || "Practice"}
+      intro={game ? <><span aria-hidden className="text-accent">☝ </span>Tap ▶ to hear the clip, then tap the matching pair below</> : "Answer what you can — your try is what counts."}
+    >
       {!ready ? (
         <StartingPractice sessionId={id} status={practice.status} error={practice.error} count={mission.practice.count} />
       ) : game ? (
@@ -53,6 +61,16 @@ async function Practice({ id }: { id: string }) {
           <GameMount sessionId={id} questions={toGameQuestions(practice.questions)} learnerName={learnerName} problem={gameProblem(practice.questions)}>
             {submit}
           </GameMount>
+          <details className="rounded-card bg-surface shadow-card">
+            <summary className="flex cursor-pointer items-center justify-between p-4 font-bold text-ink">
+              How to Play <span aria-hidden className="text-ink-muted">⌄</span>
+            </summary>
+            <ul className="list-disc space-y-2 px-4 pb-4 pl-8 text-sm text-ink-muted">
+              {gameConfig.howToPlay.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </details>
         </form>
       ) : (
         <form action={submitAnswers.bind(null, id)} className="grid gap-6">

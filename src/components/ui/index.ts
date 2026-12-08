@@ -7,6 +7,6 @@ export { Card } from "./Card";
 export { Checkbox } from "./Checkbox";
 export { cx } from "./cx";
 export { Notice, type Tone } from "./Notice";
-export { PageShell } from "./PageShell";
+export { PageShell, StarIcon, type Step } from "./PageShell";
 export { ProgressDots, type DotState } from "./ProgressDots";
 export { TextField } from "./TextField";
